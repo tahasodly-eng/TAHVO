@@ -15,7 +15,7 @@ shot() { sleep "${2:-3}"; dismiss_anr; adb exec-out screencap -p > "$OUT/$1.png"
 # tap the centre of the first UI element whose text or content-desc contains $1
 tap_text() {
   dismiss_anr
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
   python3 - "$1" <<'EOF' > /tmp/tap.txt
 import re, sys, html
@@ -44,7 +44,7 @@ EOF
 # close "X isn't responding" system dialogs that the emulator shows while it settles
 dismiss_anr() {
   for _ in 1 2 3; do
-    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+    timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
     adb pull /sdcard/ui.xml /tmp/anr.xml >/dev/null 2>&1
     if grep -q "isn&apos;t responding\|isn't responding\|لا يستجيب" /tmp/anr.xml 2>/dev/null; then
       b=$(python3 -c "
@@ -84,7 +84,7 @@ tap_or() { tap_text "$1" || { adb shell input tap $2 $3; log "tap fallback '$1' 
 
 # tap the centre of the first element whose resource-id ends with $1
 tap_id() {
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
   c=$(python3 -c "
 import re,sys
@@ -98,7 +98,7 @@ for n in re.findall(r'<node [^>]*>',x):
   log "NOT FOUND id: $1"; return 1
 }
 
-dump_text() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
+dump_text() { timeout 25 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
 
 APK=$(ls app/build/outputs/apk/github/debug/*x86_64*.apk | head -1)
 adb install -r -g "$APK" >> "$LOG" 2>&1
