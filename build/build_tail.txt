@@ -35,12 +35,12 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processGithubReleaseMainManifest
 > Task :app:dataBindingGenBaseClassesGithubRelease
 > Task :app:processGithubReleaseManifest
-> Task :app:processGithubReleaseManifestForPackage
 > Task :app:javaPreCompileGithubRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeGithubReleaseStartupProfile
 > Task :app:mergeGithubReleaseShaders
 > Task :app:compileGithubReleaseShaders NO-SOURCE
+> Task :app:processGithubReleaseManifestForPackage
 > Task :app:generateGithubReleaseAssets UP-TO-DATE
 > Task :app:mergeGithubReleaseAssets
 > Task :app:compressGithubReleaseAssets
@@ -296,5 +296,5 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/wo
 
 [Incubating] Problems report is available at: file:///home/runner/work/TAHVO/TAHVO/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 6m 11s
+BUILD SUCCESSFUL in 6m 37s
 57 actionable tasks: 57 executed
