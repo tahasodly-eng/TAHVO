@@ -35,6 +35,8 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.os.bundleOf
 import androidx.core.view.children
 import androidx.core.view.forEach
+import android.widget.TextView
+import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -235,10 +237,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
                 }else if (resultViewModel.repository.itemCount.value == 1){
                     if (sharedPreferences!!.getBoolean("download_card", true)){
                         if(size == 1 && quickLaunchSheet && parentFragmentManager.findFragmentByTag("downloadSingleSheet") == null){
-                            showSingleDownloadSheet(
-                                firstResult!!,
-                                DownloadType.valueOf(sharedPreferences!!.getString("preferred_download_type", "video")!!)
-                            )
+                            showTahvoQuickSheet(firstResult!!)
                         }
                     }
                 }else{
@@ -273,6 +272,13 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
 
         initMenu()
         initTahvoHero(view)
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, tahvoBackToHome)
+        // a fresh start opens on the TAHVO home, not on the last session's results
+        if (!tahvoStartedThisProcess) {
+            tahvoStartedThisProcess = true
+            val a = arguments
+            if (a == null || a.isEmpty) lifecycleScope.launch(Dispatchers.IO) { resultViewModel.deleteAll() }
+        }
         downloadSelectedFab?.tag = "downloadSelected"
         downloadSelectedFab?.setOnClickListener(this)
         downloadAllFab?.tag = "downloadAll"
@@ -785,7 +791,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             },
             onKeywordSearch = { text ->
                 searchView?.setText(text)
-                searchView?.show()
+                searchView?.let { initSearch(it) }
             },
             onUpdateClick = { showAvailableUpdates() },
             onViewAllDownloads = {
@@ -805,6 +811,22 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
         val showHero = totalCount == 0 && !loadingItems
         tahvoHero?.setVisible(showHero)
         tahvoSearchRow?.isVisible = !showHero
+        tahvoBackToHome.isEnabled = !showHero
+    }
+
+    /** Back (or tapping Home again) from a results list returns to the TAHVO home screen. */
+    private val tahvoBackToHome = object : androidx.activity.OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            if (searchView?.isShowing == true) { searchView?.hide(); return }
+            showTahvoHome()
+        }
+    }
+
+    fun showTahvoHome() {
+        if (totalCount == 0 && !loadingItems) return
+        resultViewModel.cancelParsingQueries()
+        lifecycleScope.launch(Dispatchers.IO) { resultViewModel.deleteAll() }
+        searchBar?.setText("")
     }
 
     fun scrollToTop() {
@@ -963,6 +985,64 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
     }
 
     @SuppressLint("RestrictedApi")
+    private var tahvoQuickSheet: com.google.android.material.bottomsheet.BottomSheetDialog? = null
+
+    /** TAHVO quick sheet: best video or MP3 in one tap; "more options" opens the full download card. */
+    private fun showTahvoQuickSheet(result: ResultItem) {
+        if (tahvoQuickSheet?.isShowing == true) return
+        if (findNavController().currentDestination?.id != R.id.homeFragment) return
+        val ctx = requireContext()
+        val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(ctx)
+        val v = layoutInflater.inflate(R.layout.tahvo_quick_sheet, null)
+        dialog.setContentView(v)
+        dialog.behavior.state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
+
+        v.findViewById<TextView>(R.id.tq_title).text = result.title.ifBlank { result.url }
+        v.findViewById<TextView>(R.id.tq_meta).text =
+            listOf(result.website, result.author).filter { it.isNotBlank() }.joinToString(" · ")
+        v.findViewById<TextView>(R.id.tq_duration).apply {
+            text = result.duration
+            isVisible = result.duration.isNotBlank() && result.duration != "-1"
+        }
+        val thumb = v.findViewById<android.widget.ImageView>(R.id.tq_thumb)
+        v.findViewById<View>(R.id.tq_thumb_box).clipToOutline = true
+        if (result.thumb.isNotBlank()) {
+            runCatching { com.squareup.picasso.Picasso.get().load(result.thumb).resize(1280, 0).onlyScaleDown().into(thumb) }
+        }
+        // the highest video height the site offers, e.g. "1080p"
+        val best = result.formats
+            .filter { it.vcodec.isNotBlank() && it.vcodec != "none" }
+            .mapNotNull { Regex("(\\d{3,4})p").find(it.format_note)?.groupValues?.get(1)?.toIntOrNull() }
+            .maxOrNull()
+        v.findViewById<TextView>(R.id.tq_video_label).text = best?.let { "${it}p" } ?: ""
+
+        fun queue(type: DownloadType) {
+            dialog.dismiss()
+            lifecycleScope.launch {
+                runCatching {
+                    val item = withContext(Dispatchers.IO) {
+                        downloadViewModel.createDownloadItemFromResult(result = result, givenType = type)
+                    }
+                    if (type == DownloadType.audio) item.container = "mp3"
+                    downloadViewModel.queueDownloads(listOf(item))
+                }.onSuccess {
+                    Toast.makeText(ctx, R.string.tahvo_q_added, Toast.LENGTH_SHORT).show()
+                }.onFailure {
+                    Toast.makeText(ctx, R.string.tahvo_browser_queue_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+        v.findViewById<View>(R.id.tq_video).setOnClickListener { queue(DownloadType.video) }
+        v.findViewById<View>(R.id.tq_audio).setOnClickListener { queue(DownloadType.audio) }
+        v.findViewById<View>(R.id.tq_more).setOnClickListener {
+            dialog.dismiss()
+            showSingleDownloadSheet(result, DownloadType.valueOf(sharedPreferences!!.getString("preferred_download_type", "video")!!))
+        }
+        dialog.setOnDismissListener { tahvoQuickSheet = null }
+        tahvoQuickSheet = dialog
+        dialog.show()
+    }
+
     private fun showSingleDownloadSheet(
         resultItem: ResultItem,
         type: DownloadType,
@@ -1178,6 +1258,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
 
     companion object {
         private const val TAG = "HomeFragment"
+        private var tahvoStartedThisProcess = false
     }
 
     override fun onSearchSuggestionClick(text: String) {

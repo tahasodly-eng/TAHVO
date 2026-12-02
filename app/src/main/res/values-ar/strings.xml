@@ -705,4 +705,8 @@
     <string name="tahvo_browser_bookmark">إضافة إلى مواقعي</string>
     <string name="tahvo_wifi_only">التنزيل عبر Wi‑Fi فقط</string>
     <string name="tahvo_wifi_only_hint">يُطبَّق على التنزيلات التي تبدأها من الآن</string>
+    <string name="tahvo_q_video">فيديو · أفضل جودة</string>
+    <string name="tahvo_q_audio">صوت فقط</string>
+    <string name="tahvo_q_more">جودة أخرى وخيارات أكثر</string>
+    <string name="tahvo_q_added">أُضيف إلى التنزيلات</string>
 </resources>

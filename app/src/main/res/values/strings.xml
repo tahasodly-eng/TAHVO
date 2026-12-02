@@ -772,4 +772,8 @@
     <string name="tahvo_browser_bookmark">Add to My sites</string>
     <string name="tahvo_wifi_only">Download over Wi‑Fi only</string>
     <string name="tahvo_wifi_only_hint">Applies to downloads you start from now on</string>
+    <string name="tahvo_q_video">Video · Best quality</string>
+    <string name="tahvo_q_audio">Audio only</string>
+    <string name="tahvo_q_more">Other quality and more options</string>
+    <string name="tahvo_q_added">Added to downloads</string>
 </resources>

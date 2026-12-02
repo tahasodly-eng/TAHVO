@@ -174,7 +174,10 @@ class MainActivity : BaseActivity() {
                 when (it.itemId) {
                     R.id.homeFragment -> {
                         kotlin.runCatching {
-                            (navHostFragment.childFragmentManager.primaryNavigationFragment!! as HomeFragment).scrollToTop()
+                            (navHostFragment.childFragmentManager.primaryNavigationFragment!! as HomeFragment).apply {
+                                scrollToTop()
+                                showTahvoHome()
+                            }
                         }
                     }
                     R.id.historyFragment -> {

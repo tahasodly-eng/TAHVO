@@ -150,16 +150,22 @@ shot 02_home_ar 3
 
 # words -> keyword search screen
 tap_id tahvo_url_input; adb shell input text "funny%scats"; shot 03_typed_words_ar 1
-adb shell input keyevent 66; shot 04_words_search_ar 3
-adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
+adb shell input keyevent 66; shot 04_words_search_ar 20
+adb shell input keyevent 4; sleep 3
 
 # a direct video link -> analysis -> quality sheet
 tap_id tahvo_url_input; adb shell input keyevent 123; for i in $(seq 1 30); do adb shell input keyevent 67; done
 adb shell input text "http://127.0.0.1:8765/clip_one.mp4"
 tap_id tahvo_go_btn
-shot 05_analyze_link_ar 25
-dump_text 05_analyze_link_ar
-adb shell input keyevent 4; sleep 2
+shot 05_quick_sheet_ar 25
+dump_text 05_quick_sheet_ar
+tap_text "صوت فقط"
+shot 06_audio_queued_ar 2
+sleep 30
+adb shell "find /sdcard/Download /sdcard/Music -iname '*.mp3' -exec ls -l {} \\; 2>/dev/null" > "$OUT/mp3_files.txt" 2>&1
+shot 07_results_ar 1
+adb shell input keyevent 4
+shot 08_back_home_ar 3
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 sleep 8
@@ -203,7 +209,7 @@ adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 shot 30_home_ar_dark 10
 tap_text "التنزيلات"; shot 31_downloads_ar_dark 4
 tap_text "المكتبة"; shot 32_library_ar_dark 4
-tap_text "المتصفح"; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+tap_text "المتصفح"; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
 shot 33_browser_ar_dark 10
 tap_id browser_close; sleep 2
 
@@ -220,7 +226,7 @@ adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 shot 41_home_en 10
 tap_text "Downloads"; shot 42_downloads_en 4
 tap_text "Library"; shot 43_library_en 4
-tap_text "Browser"; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+tap_text "Browser"; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
 shot 44_browser_en 10
 kill $SERVER 2>/dev/null
 
