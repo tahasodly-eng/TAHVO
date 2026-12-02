@@ -1,12 +1,15 @@
 --------- beginning of main
-12-02 21:22:34.887 12893 15378 E native  : E0000 00:00:1796246554.887908   15378 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list: No such file or directory [2]
-12-02 21:22:34.888 12893 15378 E native  : E0000 00:00:1796246554.888271   15378 android-decoder-jni.cc:476] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+12-02 21:36:04.775 14159 14566 E native  : E0000 00:00:1796247364.772542   14566 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/adapt_state.en.dat: No such file or directory [2]
+12-02 21:36:04.780 14159 14566 E native  : E0000 00:00:1796247364.780507   14566 scoped-file.cc:106] open() failed for /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list: No such file or directory [2]
+12-02 21:36:04.780 14159 14566 E native  : E0000 00:00:1796247364.780544   14566 android-decoder-jni.cc:476] Failed to load dynamic LM from /data/user/0/com.google.android.inputmethod.latin/files/personal/blacklist.en_us.list
+12-02 21:36:04.927 13153 13278 E WifiScanningService: listener not found android.net.wifi.IWifiScannerListener$Stub$Proxy@7270e65
+12-02 21:36:04.940 13153 15057 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-02 21:36:05.722 14159 17381 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
+12-02 21:36:05.722 14159 17381 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
 --------- beginning of system
-12-02 21:22:35.324 11947 15990 E ShortcutService: Default launcher not found. user: 0
-12-02 21:22:35.337 11947 15990 E ShortcutService: Default launcher not found. user: 0
-12-02 21:22:36.038 12893 15991 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[InputMethod]#0) as ready
-12-02 21:22:36.038 12893 15991 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[InputMethod]#1) as ready
-12-02 21:22:36.256 11947 13005 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-12-02 21:22:39.015 12893 12893 E native  : E0000 00:00:1796246559.015814   12893 key-correction-manager.cc:322] User feature cache is not ready for key correction!
-12-02 21:22:39.495 12933 13881 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
-12-02 21:22:49.493 15574 15574 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.tahatube.app>
+12-02 21:36:06.187 13153 14201 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-02 21:36:06.521 14208 15056 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-02 21:36:09.975 14159 14159 E native  : E0000 00:00:1796247369.975214   14159 key-correction-manager.cc:322] User feature cache is not ready for key correction!
+12-02 21:36:15.526 13528 16830 E WifiPickerTracker: Scan loop called even though app isn't visible anymore! mIsWifiEnabled=true mIsStartedState=true
+12-02 21:36:20.407 16972 16972 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.tahatube.app>
+12-02 21:36:21.237 14218 14218 E GsaVoiceSerConnection: gsaVis null binding
