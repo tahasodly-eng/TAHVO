@@ -82,6 +82,22 @@ set_system_locale() {
 # tap by text, otherwise at fixed coordinates (1080x2400 screen)
 tap_or() { tap_text "$1" || { adb shell input tap $2 $3; log "tap fallback '$1' at $2 $3"; }; }
 
+# tap the centre of the first element whose resource-id ends with $1
+tap_id() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  c=$(python3 -c "
+import re,sys
+x=open('/tmp/ui.xml',encoding='utf-8').read()
+for n in re.findall(r'<node [^>]*>',x):
+    r=re.search(r'resource-id=\"([^\"]*)\"',n)
+    if r and r.group(1).endswith('/$1'):
+        a=list(map(int,re.search(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n).groups())); print((a[0]+a[2])//2,(a[1]+a[3])//2); break
+")
+  if [ -n "$c" ]; then adb shell input tap $c; log "tap id $1 at $c"; return 0; fi
+  log "NOT FOUND id: $1"; return 1
+}
+
 dump_text() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null 2>&1; }
 
 APK=$(ls app/build/outputs/apk/github/debug/*x86_64*.apk | head -1)
@@ -100,32 +116,23 @@ adb shell cmd locale set-app-locales $PKG --locales "" >> "$LOG" 2>&1
 adb shell am force-stop $PKG
 set_system_locale ar-EG
 
-# ---- Arabic, light ----
-adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
-shot 01_home_ar 15
-log "activity config: $(adb shell dumpsys activity activities | grep -m1 -o 'mLastReportedConfiguration={[^}]*' | grep -o 'ld[a-z]*\|[a-z][a-z]-r[A-Z][A-Z]\|ar[^ ]*' | tr '\n' ' ')"
-dump_text 01_home_ar
-# dismiss any startup permission dialog
-tap_text "Allow" || tap_text "السماح" || true
-shot 02_home_ar_after_dialogs 3
-
-# invalid link -> validation error
-tap_or "ألصق رابط الفيديو" 540 606; adb shell input text "not-a-link"; adb shell input keyevent 111
-tap_or "تحليل الرابط" 540 930
-shot 03_invalid_link_ar 2
-
-# ---- TAHVO browser: page with two videos -> pick -> download ----
+# ---- local test site: a page with two videos and an ad script ----
 mkdir -p site
 if command -v ffmpeg >/dev/null; then
   ffmpeg -hide_banner -loglevel error -y -f lavfi -i testsrc2=s=640x360:d=4:r=25 -f lavfi -i sine=d=4 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest site/clip_one.mp4
   ffmpeg -hide_banner -loglevel error -y -f lavfi -i smptebars=s=640x360:d=3:r=25 -f lavfi -i sine=f=660:d=3 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest site/clip_two.mp4
 fi
 cat > site/index.html <<'HTML'
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sample Videos Page</title></head>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Sample Videos Page</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script async src="https://www.googletagservices.com/tag/js/gpt.js"></script>
+<script async src="https://cdn.taboola.com/libtrc/loader.js"></script>
+</head>
 <body style="font-family:sans-serif;padding:12px"><h2>Two videos</h2>
 <video controls preload="metadata" width="100%" src="clip_one.mp4"></video>
 <p>Second:</p>
 <video controls preload="metadata" width="100%"><source src="clip_two.mp4" type="video/mp4"></video>
+<script>setTimeout(function(){ window.open('https://example.com/popup'); }, 1500);</script>
 </body></html>
 HTML
 : > "$OUT/server_requests.txt"
@@ -133,53 +140,90 @@ python3 scripts/test_page_server.py site "$OUT/server_requests.txt" &
 SERVER=$!
 adb reverse tcp:8765 tcp:8765 >> "$LOG" 2>&1
 sleep 2
+
+# ---- Arabic, light ----
+adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
+shot 01_home_ar 15
+dump_text 01_home_ar
+tap_text "Allow" || tap_text "السماح" || true
+shot 02_home_ar 3
+
+# words -> keyword search screen
+tap_id tahvo_url_input; adb shell input text "funny%scats"; shot 03_typed_words_ar 1
+adb shell input keyevent 66; shot 04_words_search_ar 3
+adb shell input keyevent 4; sleep 1; adb shell input keyevent 4; sleep 2
+
+# a direct video link -> analysis -> quality sheet
+tap_id tahvo_url_input; adb shell input keyevent 123; for i in $(seq 1 30); do adb shell input keyevent 67; done
+adb shell input text "http://127.0.0.1:8765/clip_one.mp4"
+tap_id tahvo_go_btn
+shot 05_analyze_link_ar 25
+dump_text 05_analyze_link_ar
+adb shell input keyevent 4; sleep 2
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
-sleep 10
-shot 20_home_browser_button_ar 2
-tap_or "فتح الصفحة في متصفح TAHVO" 540 1010
-shot 21_browser_start_ar 4
+sleep 8
+
+# browser tab: page, ad blocker strip, videos sheet, download
+tap_text "المتصفح"
+shot 10_browser_start_ar 4
 adb shell input text "http://127.0.0.1:8765/index.html"
 adb shell input keyevent 66
-shot 22_browser_page_ar 10
-dump_text 22_browser_page_ar
+shot 11_browser_page_ar 12
+dump_text 11_browser_page_ar
 tap_text "الفيديوهات" || tap_text "تنزيل"
-shot 23_browser_sheet_ar 3
-dump_text 23_browser_sheet_ar
+shot 12_browser_sheet_ar 3
 tap_text "تحديد الكل"
-shot 24_browser_selected_ar 2
 tap_text "تنزيل المحدد"
-shot 25_browser_queued_ar 1
-sleep 45
-adb shell "find /sdcard -iname '*.mp4' -newer /sdcard/ui.xml 2>/dev/null; find /sdcard/Download /sdcard/Movies -iname '*.mp4' 2>/dev/null" | sort -u > "$OUT/downloaded_files.txt"
-adb shell "find /sdcard -iname '*.mp4' -exec ls -l {} \\; 2>/dev/null" >> "$OUT/downloaded_files.txt" 2>&1
-# "Analyze this page" hands the same page to yt-dlp, which should list both videos
-tap_text "الفيديوهات" || tap_text "تنزيل"
-sleep 2
-tap_text "تحليل هذه الصفحة"
-shot 26_analyze_page_ar 40
-dump_text 26_analyze_page_ar
-kill $SERVER 2>/dev/null
+shot 13_browser_queued_ar 2
+sleep 40
+adb shell "find /sdcard/Download /sdcard/Movies /sdcard/Music -iname '*.mp4' -exec ls -l {} \; 2>/dev/null" > "$OUT/downloaded_files.txt" 2>&1
+# add the page's site to My sites, then copy the address so the home screen offers it
+tap_id browser_bookmark; shot 14_bookmarked_ar 1
+tap_id browser_address; sleep 1; adb shell input keyevent 278; sleep 1; adb shell input keyevent 111
+tap_id browser_close
+shot 15_home_after_browser_ar 4
+dump_text 15_home_after_browser_ar
 
-adb shell input keyevent 4
-sleep 2
-tap_or "التنزيلات" 675 2232; shot 06_downloads_ar 4
-tap_or "المكتبة" 405 2232; shot 07_library_ar 4
-tap_or "الأدوات" 135 2232; shot 08_tools_ar 4
-tap_or "الرئيسية" 945 2232; shot 09_home_ar_again 4
+tap_text "التنزيلات"; shot 20_downloads_ar 4
+tap_text "المكتبة"; shot 21_library_ar 4
+tap_text "الرئيسية"; sleep 2
+tap_text "الأدوات والإعدادات"; shot 22_tools_ar 4
+adb shell input keyevent 4; sleep 2
+tap_id tahvo_sites_edit; shot 23_sites_edit_ar 2
+tap_text "إضافة موقع"; shot 24_add_site_ar 2
+adb shell input text "vimeo.com"; tap_text "إضافة"; shot 25_site_added_ar 2
+tap_id tahvo_sites_edit; sleep 1
 
-# ---- English, dark ----
+# ---- Arabic, dark ----
+adb shell cmd uimode night yes
+sleep 4
 adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
+shot 30_home_ar_dark 10
+tap_text "التنزيلات"; shot 31_downloads_ar_dark 4
+tap_text "المكتبة"; shot 32_library_ar_dark 4
+tap_text "المتصفح"; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+shot 33_browser_ar_dark 10
+tap_id browser_close; sleep 2
+
+# ---- English, dark and light ----
 adb shell am force-stop $PKG
 set_system_locale en-US
 adb shell cmd uimode night yes
 adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
-shot 10_home_en_dark 12
-tap_text "Tools" && shot 11_tools_en_dark 4
-tap_text "Home" && shot 12_home_en_dark_again 3
-
-# launcher icon in the app drawer
+shot 40_home_en_dark 12
 adb shell cmd uimode night no
+sleep 3
+adb shell am force-stop $PKG
+adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
+shot 41_home_en 10
+tap_text "Downloads"; shot 42_downloads_en 4
+tap_text "Library"; shot 43_library_en 4
+tap_text "Browser"; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+shot 44_browser_en 10
+kill $SERVER 2>/dev/null
 
-adb logcat -d -t 400 '*:E' > "$OUT/logcat_errors.txt" 2>&1 || true
+adb logcat -d -t 600 '*:E' > "$OUT/logcat_errors.txt" 2>&1 || true
+adb logcat -d | grep -i -E "FATAL|AndroidRuntime" > "$OUT/crashes.txt" 2>&1 || true
 exit 0

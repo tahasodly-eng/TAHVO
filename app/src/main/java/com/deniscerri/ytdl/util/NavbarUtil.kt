@@ -24,6 +24,7 @@ object NavbarUtil {
 
     private var navItems = mapOf(
         "Home" to R.id.homeFragment,
+        "Browser" to R.id.tahvoBrowserItem,
         "History" to R.id.historyFragment,
         "Queue" to R.id.downloadQueueMainFragment,
         "Terminal" to R.id.terminalActivity,
@@ -37,7 +38,8 @@ object NavbarUtil {
         return if (pref == "") {
             R.id.homeFragment
         }else {
-            items.firstOrNull { it.itemId == navItems[pref] && navBarHasPref }?.itemId ?: R.id.homeFragment
+            // the browser is an activity, so it can't be the start screen
+            items.firstOrNull { it.itemId == navItems[pref] && navBarHasPref && it.itemId != R.id.tahvoBrowserItem }?.itemId ?: R.id.homeFragment
         }
     }
 
@@ -52,7 +54,8 @@ object NavbarUtil {
     }
 
     fun setStartFragment(itemId: Int) {
-        settings.edit().putString("start_destination", navItems.filter { it.value == itemId }.keys.first()).apply()
+        val key = navItems.filter { it.value == itemId }.keys.firstOrNull() ?: return
+        settings.edit().putString("start_destination", key).apply()
     }
 
     fun getNavBarItems(context: Context): List<MenuItem> {
@@ -81,7 +84,7 @@ object NavbarUtil {
 
     private fun getNavBarPrefs(): List<String> {
         return settings
-            .getString("navigation_bar", "0,3,1,2,-4")!!
+            .getString("navigation_bar", "0,1,2,3,-4,-5")!!
             .split(",")
     }
 

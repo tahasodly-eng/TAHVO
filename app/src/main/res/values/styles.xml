@@ -81,4 +81,24 @@
         <item name="android:textSize">0sp</item>
     </style>
 
+
+    <style name="TahvoHintPill">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/tahvo_bg_hint</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textColor">@color/tahvo_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TahvoBrowserTool">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">@color/tahvo_muted</item>
+    </style>
 </resources>

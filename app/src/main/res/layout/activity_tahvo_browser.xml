@@ -17,24 +17,16 @@
             android:layout_height="60dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp">
-
-            <ImageButton
-                android:id="@+id/browser_close"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/tahvo_browser_close"
-                android:src="@drawable/baseline_close_24"
-                app:tint="?attr/colorOnSurface" />
+            android:background="@color/tahvo_warm"
+            android:paddingStart="12dp"
+            android:paddingEnd="6dp">
 
             <EditText
                 android:id="@+id/browser_address"
                 android:layout_width="0dp"
                 android:layout_height="44dp"
                 android:layout_weight="1"
-                android:background="@drawable/tahvo_address_bg"
+                android:background="@drawable/tahvo_bg_smartbar"
                 android:hint="@string/tahvo_browser_address_hint"
                 android:imeOptions="actionGo"
                 android:importantForAutofill="no"
@@ -49,14 +41,40 @@
                 android:textSize="14sp" />
 
             <ImageButton
+                android:id="@+id/browser_adblock"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/tahvo_bg_chip"
+                android:contentDescription="@string/tahvo_adblock_on"
+                android:src="@drawable/tahvo_ic_shield"
+                app:tint="@color/tahvo_accent_text" />
+
+            <ImageButton
                 android:id="@+id/browser_reload"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/tahvo_browser_reload"
                 android:src="@drawable/ic_refresh"
                 app:tint="?attr/colorOnSurface" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/browser_adblock_strip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/tahvo_chip"
+            android:drawableStart="@drawable/tahvo_ic_shield"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/tahvo_accent_text"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textAlignment="viewStart"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="13sp"
+            android:visibility="gone" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/browser_progress"
@@ -113,6 +131,24 @@
                     android:textSize="14sp" />
             </LinearLayout>
         </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/browser_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@color/tahvo_card"
+            android:elevation="6dp"
+            android:orientation="horizontal">
+
+            <ImageButton android:id="@+id/browser_back" style="@style/TahvoBrowserTool"
+                android:contentDescription="@string/tahvo_browser_back" android:src="@drawable/tahvo_ic_nav_back" />
+            <ImageButton android:id="@+id/browser_forward" style="@style/TahvoBrowserTool"
+                android:contentDescription="@string/tahvo_browser_forward" android:src="@drawable/tahvo_ic_nav_forward" />
+            <ImageButton android:id="@+id/browser_close" style="@style/TahvoBrowserTool"
+                android:contentDescription="@string/tahvo_browser_home" android:src="@drawable/tahvo_ic_home" />
+            <ImageButton android:id="@+id/browser_bookmark" style="@style/TahvoBrowserTool"
+                android:contentDescription="@string/tahvo_browser_bookmark" android:src="@drawable/tahvo_ic_bookmark" />
+        </LinearLayout>
     </LinearLayout>
 
     <FrameLayout
@@ -127,7 +163,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_margin="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="82dp"
         android:backgroundTint="@color/tahvo_orange"
         android:text="@string/tahvo_browser_download"
         android:textColor="@color/tahvo_white"

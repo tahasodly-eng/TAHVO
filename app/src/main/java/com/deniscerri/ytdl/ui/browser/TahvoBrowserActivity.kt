@@ -88,6 +88,10 @@ class TahvoBrowserActivity : BaseActivity() {
     @Volatile private var currentPage = ""
     @Volatile private var currentTitle = ""
     private var userAgent = ""
+    private lateinit var adblockBtn: ImageButton
+    private lateinit var adblockStrip: TextView
+    private val blockedCount = java.util.concurrent.atomic.AtomicInteger(0)
+    @Volatile private var adblockOn = true
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -111,6 +115,21 @@ class TahvoBrowserActivity : BaseActivity() {
         fullscreen = findViewById(R.id.browser_fullscreen)
 
         findViewById<ImageButton>(R.id.browser_close).setOnClickListener { finish() }
+        findViewById<ImageButton>(R.id.browser_back).setOnClickListener { if (webView.canGoBack()) webView.goBack() }
+        findViewById<ImageButton>(R.id.browser_forward).setOnClickListener { if (webView.canGoForward()) webView.goForward() }
+        findViewById<ImageButton>(R.id.browser_bookmark).setOnClickListener { bookmarkPage() }
+        adblockBtn = findViewById(R.id.browser_adblock)
+        adblockStrip = findViewById(R.id.browser_adblock_strip)
+        adblockOn = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this).getBoolean(PREF_ADBLOCK, true)
+        TahvoAdBlock.init(this)
+        renderAdblock()
+        adblockBtn.setOnClickListener {
+            adblockOn = !adblockOn
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(this).edit().putBoolean(PREF_ADBLOCK, adblockOn).apply()
+            renderAdblock()
+            Toast.makeText(this, if (adblockOn) R.string.tahvo_adblock_on else R.string.tahvo_adblock_off, Toast.LENGTH_SHORT).show()
+            if (currentPage.isNotEmpty()) webView.reload()
+        }
         findViewById<ImageButton>(R.id.browser_reload).setOnClickListener {
             if (currentPage.isNotEmpty()) webView.reload() else go(address.text.toString())
         }
@@ -154,7 +173,9 @@ class TahvoBrowserActivity : BaseActivity() {
             displayZoomControls = false
             mediaPlaybackRequiresUserGesture = true
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-            setSupportMultipleWindows(false)
+            // new windows go through onCreateWindow: pop-ups opened without a tap are dropped
+            setSupportMultipleWindows(true)
+            javaScriptCanOpenWindowsAutomatically = false
         }
         userAgent = webView.settings.userAgentString
         CookieManager.getInstance().setAcceptCookie(true)
@@ -177,6 +198,8 @@ class TahvoBrowserActivity : BaseActivity() {
                 if (stripQuery(url) != stripQuery(currentPage)) {
                     found.clear()
                     updateFab()
+                    blockedCount.set(0)
+                    renderAdblock()
                 }
                 currentPage = url
                 currentTitle = ""
@@ -194,6 +217,11 @@ class TahvoBrowserActivity : BaseActivity() {
 
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                 val u = request.url.toString()
+                if (adblockOn && !request.isForMainFrame && TahvoAdBlock.isBlocked(request.url.host)) {
+                    blockedCount.incrementAndGet()
+                    runOnUiThread { renderAdblock() }
+                    return WebResourceResponse("text/plain", "utf-8", java.io.ByteArrayInputStream(ByteArray(0)))
+                }
                 mediaKind(u)?.let { kind -> addFound(u, kind, "") }
                 return null
             }
@@ -221,6 +249,30 @@ class TahvoBrowserActivity : BaseActivity() {
             }
 
             override fun onHideCustomView() = hideCustomView()
+
+            override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: android.os.Message): Boolean {
+                if (!isUserGesture) {
+                    if (adblockOn) { blockedCount.incrementAndGet(); renderAdblock() }
+                    return false
+                }
+                // a link that asks for a new window opens in this one
+                val temp = WebView(view.context)
+                temp.webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
+                        val target = request.url.toString()
+                        if (adblockOn && TahvoAdBlock.isBlocked(request.url.host)) {
+                            blockedCount.incrementAndGet(); renderAdblock()
+                        } else if (target.startsWith("http")) {
+                            webView.loadUrl(target)
+                        }
+                        v.destroy()
+                        return true
+                    }
+                }
+                (resultMsg.obj as WebView.WebViewTransport).webView = temp
+                resultMsg.sendToTarget()
+                return true
+            }
         }
 
         // a link the page serves as a file download (Content-Disposition) is offered in the same list
@@ -236,6 +288,22 @@ class TahvoBrowserActivity : BaseActivity() {
                 Toast.makeText(this, R.string.tahvo_browser_not_video, Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun renderAdblock() {
+        adblockBtn.alpha = if (adblockOn) 1f else 0.45f
+        adblockBtn.contentDescription = getString(if (adblockOn) R.string.tahvo_adblock_on else R.string.tahvo_adblock_off)
+        val n = blockedCount.get()
+        adblockStrip.isVisible = adblockOn && n > 0 && customView == null
+        if (n > 0) adblockStrip.text = getString(R.string.tahvo_adblock_strip, n)
+    }
+
+    private fun bookmarkPage() {
+        val page = currentPage.ifBlank { return }
+        val uri = Uri.parse(page)
+        val siteUrl = "${uri.scheme ?: "https"}://${uri.host ?: return}/"
+        val added = com.deniscerri.ytdl.util.TahvoSites.add(this, com.deniscerri.ytdl.util.TahvoSites.niceName(siteUrl), siteUrl)
+        Toast.makeText(this, if (added) R.string.tahvo_site_added else R.string.tahvo_site_exists, Toast.LENGTH_SHORT).show()
     }
 
     private fun hideCustomView() {
@@ -441,6 +509,8 @@ class TahvoBrowserActivity : BaseActivity() {
         private val MEDIA_EXT = Regex("\\.(mp4|m4v|webm|mov|mkv|3gp|flv|m3u8|mpd|mp3|m4a|aac|ogg|opus)$", RegexOption.IGNORE_CASE)
         // pieces of a stream rather than a whole video
         private val SEGMENT = Regex("(^|[/_-])(seg|segment|frag|fragment|chunk|init|part)[-_]?\\d*\\.(mp4|m4v|m4a|webm)$", RegexOption.IGNORE_CASE)
+
+        private const val PREF_ADBLOCK = "tahvo_adblock"
 
         fun open(context: Context, url: String?) {
             context.startActivity(

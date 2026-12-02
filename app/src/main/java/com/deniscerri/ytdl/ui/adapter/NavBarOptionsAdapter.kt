@@ -36,8 +36,8 @@ class NavBarOptionsAdapter(
 
     override fun onBindViewHolder(holder: NavBarOptionsViewHolder, position: Int) {
         val item = items[position]
-        val essential = listOf(R.id.homeFragment, R.id.moreFragment)
-        val noHome = listOf(R.id.terminalActivity)
+        val essential = listOf(R.id.homeFragment)
+        val noHome = listOf(R.id.terminalActivity, R.id.tahvoBrowserItem)
         holder.binding.apply {
             title.text = item.title
             title.contentDescription = item.title

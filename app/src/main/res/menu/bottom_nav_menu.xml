@@ -5,18 +5,23 @@
         android:icon="@drawable/ic_home"
         android:id="@+id/homeFragment"/>
 
+    <!-- opens TahvoBrowserActivity; MainActivity handles the tap instead of the nav graph -->
+    <item android:title="@string/tahvo_nav_browser"
+        android:icon="@drawable/ic_tahvo_globe"
+        android:id="@+id/tahvoBrowserItem"/>
+
+    <item android:title="@string/tahvo_nav_downloads"
+        android:icon="@drawable/ic_downloads"
+        android:id="@+id/downloadQueueMainFragment"/>
+
     <item android:title="@string/tahvo_nav_library"
         android:icon="@drawable/tahvo_ic_library"
         android:id="@+id/historyFragment"/>
 
     <item android:title="@string/tahvo_nav_tools"
         android:icon="@drawable/tahvo_ic_tools"
+        android:visible="false"
         android:id="@+id/moreFragment"/>
-
-    <item android:title="@string/tahvo_nav_downloads"
-        android:icon="@drawable/ic_downloads"
-        android:visible="true"
-        android:id="@+id/downloadQueueMainFragment"/>
 
     <item android:title="@string/terminal"
         android:icon="@drawable/ic_terminal"

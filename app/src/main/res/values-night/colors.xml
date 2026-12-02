@@ -4,4 +4,11 @@
     <color name="black">#000000</color>
     <color name="update_status_ok_container">#1E4D2B</color>
     <color name="update_status_on_ok_container">#B4F1C3</color>
+    <color name="tahvo_card">#1E1B19</color>
+    <color name="tahvo_chip">#3A2618</color>
+    <color name="tahvo_accent_text">#FF8A3D</color>
+    <color name="tahvo_line">#2E2925</color>
+    <color name="tahvo_line_strong">#4A423C</color>
+    <color name="tahvo_muted">#A89F98</color>
+    <color name="tahvo_warm">#121110</color>
 </resources>

@@ -274,14 +274,14 @@
     <color name="purple_md_theme_dark_inversePrimary">#9B3489</color>
 
 
-    <color name="orange_md_theme_light_primary">#FF6B00</color>
+    <color name="orange_md_theme_light_primary">#E85D00</color>
     <color name="orange_md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="orange_md_theme_light_primaryContainer">#FFE3D1</color>
-    <color name="orange_md_theme_light_onPrimaryContainer">#3A1600</color>
-    <color name="orange_md_theme_light_secondary">#C25400</color>
+    <color name="orange_md_theme_light_primaryContainer">#FFEDE0</color>
+    <color name="orange_md_theme_light_onPrimaryContainer">#7A3000</color>
+    <color name="orange_md_theme_light_secondary">#B84A00</color>
     <color name="orange_md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="orange_md_theme_light_secondaryContainer">#FFEBDD</color>
-    <color name="orange_md_theme_light_onSecondaryContainer">#3A1600</color>
+    <color name="orange_md_theme_light_secondaryContainer">#FFEDE0</color>
+    <color name="orange_md_theme_light_onSecondaryContainer">#7A3000</color>
     <color name="orange_md_theme_light_tertiary">#FF8A1F</color>
     <color name="orange_md_theme_light_onTertiary">#161616</color>
     <color name="orange_md_theme_light_tertiaryContainer">#FFF0E3</color>
@@ -290,23 +290,23 @@
     <color name="orange_md_theme_light_errorContainer">#FFDAD6</color>
     <color name="orange_md_theme_light_onError">#FFFFFF</color>
     <color name="orange_md_theme_light_onErrorContainer">#410002</color>
-    <color name="orange_md_theme_light_background">#FFFFFF</color>
-    <color name="orange_md_theme_light_onBackground">#161616</color>
-    <color name="orange_md_theme_light_surface">#FFFFFF</color>
-    <color name="orange_md_theme_light_onSurface">#161616</color>
-    <color name="orange_md_theme_light_surfaceVariant">#FFF7F2</color>
-    <color name="orange_md_theme_light_onSurfaceVariant">#5A4A40</color>
-    <color name="orange_md_theme_light_outline">#D9C4B6</color>
+    <color name="orange_md_theme_light_background">#FFF8F3</color>
+    <color name="orange_md_theme_light_onBackground">#1A1410</color>
+    <color name="orange_md_theme_light_surface">#FFF8F3</color>
+    <color name="orange_md_theme_light_onSurface">#1A1410</color>
+    <color name="orange_md_theme_light_surfaceVariant">#FFFFFF</color>
+    <color name="orange_md_theme_light_onSurfaceVariant">#6B625C</color>
+    <color name="orange_md_theme_light_outline">#E3CDBE</color>
     <color name="orange_md_theme_light_inverseOnSurface">#FFF7F2</color>
     <color name="orange_md_theme_light_inverseSurface">#2B2522</color>
     <color name="orange_md_theme_light_inversePrimary">#FFB37A</color>
-    <color name="orange_md_theme_dark_primary">#FF8A1F</color>
-    <color name="orange_md_theme_dark_onPrimary">#161616</color>
-    <color name="orange_md_theme_dark_primaryContainer">#5A2600</color>
+    <color name="orange_md_theme_dark_primary">#FF8A3D</color>
+    <color name="orange_md_theme_dark_onPrimary">#2A1200</color>
+    <color name="orange_md_theme_dark_primaryContainer">#3A2618</color>
     <color name="orange_md_theme_dark_onPrimaryContainer">#FFDBC7</color>
     <color name="orange_md_theme_dark_secondary">#FFB37A</color>
     <color name="orange_md_theme_dark_onSecondary">#3A1600</color>
-    <color name="orange_md_theme_dark_secondaryContainer">#4A2A12</color>
+    <color name="orange_md_theme_dark_secondaryContainer">#3A2618</color>
     <color name="orange_md_theme_dark_onSecondaryContainer">#FFDBC7</color>
     <color name="orange_md_theme_dark_tertiary">#FFC08A</color>
     <color name="orange_md_theme_dark_onTertiary">#3A1600</color>
@@ -316,13 +316,13 @@
     <color name="orange_md_theme_dark_errorContainer">#93000A</color>
     <color name="orange_md_theme_dark_onError">#690005</color>
     <color name="orange_md_theme_dark_onErrorContainer">#FFDAD6</color>
-    <color name="orange_md_theme_dark_background">#121212</color>
-    <color name="orange_md_theme_dark_onBackground">#F5EDE8</color>
-    <color name="orange_md_theme_dark_surface">#161616</color>
-    <color name="orange_md_theme_dark_onSurface">#F5EDE8</color>
-    <color name="orange_md_theme_dark_surfaceVariant">#2A221D</color>
-    <color name="orange_md_theme_dark_onSurfaceVariant">#D9C4B6</color>
-    <color name="orange_md_theme_dark_outline">#8A776B</color>
+    <color name="orange_md_theme_dark_background">#121110</color>
+    <color name="orange_md_theme_dark_onBackground">#F5EFEA</color>
+    <color name="orange_md_theme_dark_surface">#121110</color>
+    <color name="orange_md_theme_dark_onSurface">#F5EFEA</color>
+    <color name="orange_md_theme_dark_surfaceVariant">#1E1B19</color>
+    <color name="orange_md_theme_dark_onSurfaceVariant">#A89F98</color>
+    <color name="orange_md_theme_dark_outline">#4A423C</color>
     <color name="orange_md_theme_dark_inverseOnSurface">#2B2522</color>
     <color name="orange_md_theme_dark_inverseSurface">#F5EDE8</color>
     <color name="orange_md_theme_dark_inversePrimary">#FF6B00</color>
@@ -411,9 +411,16 @@
     <color name="update_status_on_ok_container">#0F3D1E</color>
 
     <!-- TAHVO brand palette -->
-    <color name="tahvo_orange">#FF6B00</color>
+    <color name="tahvo_orange">#E85D00</color>
     <color name="tahvo_orange_light">#FF8A1F</color>
     <color name="tahvo_dark">#161616</color>
     <color name="tahvo_white">#FFFFFF</color>
-    <color name="tahvo_warm">#FFF7F2</color>
+    <color name="tahvo_warm">#FFF8F3</color>
+    <color name="tahvo_card">#FFFFFF</color>
+    <color name="tahvo_chip">#FFEDE0</color>
+    <color name="tahvo_accent_text">#B84A00</color>
+    <color name="tahvo_line">#F0E2D8</color>
+    <color name="tahvo_line_strong">#E3CDBE</color>
+    <color name="tahvo_muted">#6B625C</color>
+    <color name="tahvo_thumb">#2F2A3A</color>
 </resources>

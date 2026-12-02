@@ -80,6 +80,14 @@ class DownloadQueueMainFragment : Fragment(){
             mainActivity.onBackPressedDispatcher.onBackPressed()
         }
 
+        // Wi-Fi only is the existing "download over metered networks" setting, inverted
+        view.findViewById<com.google.android.material.materialswitch.MaterialSwitch>(R.id.tahvo_wifi_switch)?.apply {
+            isChecked = !sharedPreferences.getBoolean("metered_networks", true)
+            setOnCheckedChangeListener { _, checked ->
+                sharedPreferences.edit().putBoolean("metered_networks", !checked).apply()
+            }
+        }
+
         tabLayout = view.findViewById(R.id.download_tablayout)
         viewPager2 = view.findViewById(R.id.download_viewpager)
 

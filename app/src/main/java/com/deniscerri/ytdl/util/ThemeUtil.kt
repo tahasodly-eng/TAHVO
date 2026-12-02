@@ -153,7 +153,7 @@ object ThemeUtil {
      */
     fun getStyledAppName(context: Context): Spanned {
         // TAHVO wordmark: "TAH" in brand orange, "VO" in the default text color
-        return "<b><span  style='color:#FF6B00';>TAH</span>VO</b>"
+        return "<b><span  style='color:#E85D00';>TAH</span>VO</b>"
             .parseAsHtml(HtmlCompat.FROM_HTML_MODE_COMPACT)
     }
 

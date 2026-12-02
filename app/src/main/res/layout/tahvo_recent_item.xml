@@ -15,7 +15,7 @@
         android:id="@+id/tahvo_recent_thumb"
         android:layout_width="96dp"
         android:layout_height="56dp"
-        android:background="@color/tahvo_dark"
+        android:background="@drawable/tahvo_bg_thumb"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop" />
 

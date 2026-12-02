@@ -418,10 +418,13 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
             updateSearchViewItems(searchView?.editText?.text.toString())
         }
 
+        tahvoHero?.onResume()
         requireView().post {
             checkClipboard().apply {
+                tahvoHero?.showClipboardLinks(this)
                 this?.apply {
-                    showClipboardFab = this.isNotEmpty()
+                    // the home card already offers the copied link; the floating button is for the results view
+                    showClipboardFab = this.isNotEmpty() && totalCount > 0
                     clipboardFab?.isVisible = showClipboardFab
                     clipboardFab?.setOnClickListener {
                         if (this.size == 1){
@@ -784,6 +787,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
                 searchView?.setText(text)
                 searchView?.show()
             },
+            onUpdateClick = { showAvailableUpdates() },
             onViewAllDownloads = {
                 val nav = mainActivity?.findViewById<com.google.android.material.navigation.NavigationBarView>(R.id.bottomNavigationView)
                 if (nav != null && nav.menu.findItem(R.id.historyFragment)?.isVisible == true) {
@@ -847,7 +851,10 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
                     true
                 }
                 R.id.tahvo_settings -> {
-                    startActivity(Intent(requireContext(), com.deniscerri.ytdl.ui.more.settings.SettingsActivity::class.java))
+                    // Tools moved out of the bottom bar; the gear opens it (settings are inside)
+                    runCatching { findNavController().navigate(R.id.moreFragment) }.onFailure {
+                        startActivity(Intent(requireContext(), com.deniscerri.ytdl.ui.more.settings.SettingsActivity::class.java))
+                    }
                     true
                 }
                 else -> false
@@ -860,7 +867,11 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    resultViewModel.availableUpdates.collect { updatesItem.isVisible = it.isNotEmpty() }
+                    resultViewModel.availableUpdates.collect {
+                        // the home screen shows its own update strip; the toolbar bell is only for the results view
+                        tahvoHero?.setUpdateAvailable(it.isNotEmpty())
+                        updatesItem.isVisible = it.isNotEmpty() && totalCount > 0
+                    }
                 }
                 launch {
                     resultViewModel.failedQueries.collect { list ->

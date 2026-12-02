@@ -30,6 +30,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupWithNavController
 import androidx.preference.PreferenceManager
 import com.anggrayudi.storage.file.getAbsolutePath
@@ -45,6 +46,7 @@ import com.deniscerri.ytdl.database.viewmodel.SettingsViewModel
 import com.deniscerri.ytdl.ui.BaseActivity
 import com.deniscerri.ytdl.ui.home.HomeFragment
 import com.deniscerri.ytdl.ui.downloads.DownloadQueueMainFragment
+import com.deniscerri.ytdl.ui.browser.TahvoBrowserActivity
 import com.deniscerri.ytdl.ui.downloads.HistoryFragment
 import com.deniscerri.ytdl.ui.more.settings.SettingsActivity
 import com.deniscerri.ytdl.ui.welcome.WelcomeActivity
@@ -159,6 +161,15 @@ class MainActivity : BaseActivity() {
             val showingDownloadQueue = NavbarUtil.getNavBarItems(this@MainActivity).any { n -> n.itemId == R.id.downloadQueueMainFragment && n.isVisible }
 
             setupWithNavController(navController)
+            // the TAHVO browser is its own activity: open it and keep the current tab selected
+            setOnItemSelectedListener { item ->
+                if (item.itemId == R.id.tahvoBrowserItem) {
+                    TahvoBrowserActivity.open(this@MainActivity, null)
+                    false
+                } else {
+                    NavigationUI.onNavDestinationSelected(item, navController)
+                }
+            }
             setOnItemReselectedListener {
                 when (it.itemId) {
                     R.id.homeFragment -> {

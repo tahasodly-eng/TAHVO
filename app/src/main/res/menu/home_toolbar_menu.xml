@@ -21,7 +21,7 @@
     <item
         android:id="@+id/tahvo_settings"
         android:icon="@drawable/ic_settings"
-        android:title="@string/tahvo_settings"
+        android:title="@string/tahvo_tools_settings"
         app:showAsAction="always" />
 
 </menu>
