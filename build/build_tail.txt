@@ -11,19 +11,19 @@
 > Task :app:buildKotlinToolingMetadata
 > Task :app:mergeGithubReleaseNativeLibs
 > Task :app:expandGithubReleaseL8ArtProfileWildcards
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkGithubReleaseDuplicateClasses
 
 > Task :app:stripGithubReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libaria2c.so, libaria2c.zip.so, libbash.zip.so, libffmpeg.so, libffmpeg.zip.so, libffprobe.so, libpython.so, libpython.zip.so, libqjs.so, libtermux.so. Run with --info option to learn more.
 
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:extractGithubReleaseNativeSymbolTables
-> Task :app:checkGithubReleaseDuplicateClasses
 > Task :app:dataBindingMergeDependencyArtifactsGithubRelease
-> Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateGithubReleaseResValues
+> Task :app:extractGithubReleaseNativeSymbolTables
+> Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:extractGithubReleaseSupportedLocales
-> Task :app:generateGithubReleaseLocaleConfig
 > Task :app:generateGithubReleaseResources
+> Task :app:generateGithubReleaseLocaleConfig
 > Task :app:generateGithubReleaseBuildConfig
 > Task :app:checkGithubReleaseAarMetadata
 > Task :app:processGithubReleaseNavigationResources
@@ -31,11 +31,12 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mapGithubReleaseSourceSetPaths
 > Task :app:createGithubReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksGithubRelease
-> Task :app:processGithubReleaseMainManifest
-> Task :app:processGithubReleaseManifest
 > Task :app:mergeGithubReleaseResources
-> Task :app:javaPreCompileGithubRelease
+> Task :app:processGithubReleaseMainManifest
 > Task :app:dataBindingGenBaseClassesGithubRelease
+> Task :app:processGithubReleaseManifest
+> Task :app:processGithubReleaseManifestForPackage
+> Task :app:javaPreCompileGithubRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeGithubReleaseStartupProfile
 > Task :app:mergeGithubReleaseShaders
@@ -47,7 +48,6 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:validateSigningGithubRelease
 > Task :app:writeGithubReleaseAppMetadata
 > Task :app:writeGithubReleaseSigningConfigVersions
-> Task :app:processGithubReleaseManifestForPackage
 > Task :app:processGithubReleaseResources
 
 > Task :app:kspGithubReleaseKotlin
@@ -172,7 +172,7 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/downloads/SavedDownloadsFragment.kt:419:44 'constructor(p0: Context!, p1: Canvas!, p2: RecyclerView!, p3: RecyclerView.ViewHolder!, p4: Float, p5: Float, p6: Int, p7: Boolean): RecyclerViewSwipeDecorator.Builder' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/downloads/ScheduledDownloadsFragment.kt:410:44 'constructor(p0: Context!, p1: Canvas!, p2: RecyclerView!, p3: RecyclerView.ViewHolder!, p4: Float, p5: Float, p6: Int, p7: Boolean): RecyclerViewSwipeDecorator.Builder' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:447:37 There is more than one label with such a name in this scope.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:1066:48 The corresponding parameter in the supertype 'OnItemClickListener' is named 'isChecked'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:1067:48 The corresponding parameter in the supertype 'OnItemClickListener' is named 'isChecked'. This may cause problems when calling this function with named arguments.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:231:45 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:231:60 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:362:58 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Boolean'.
@@ -296,5 +296,5 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/wo
 
 [Incubating] Problems report is available at: file:///home/runner/work/TAHVO/TAHVO/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 6m 27s
+BUILD SUCCESSFUL in 3m 56s
 57 actionable tasks: 57 executed
