@@ -10,11 +10,11 @@
 > Task :app:mergeGithubReleaseArtProfile
 > Task :app:buildKotlinToolingMetadata
 > Task :app:mergeGithubReleaseNativeLibs
+> Task :app:expandGithubReleaseL8ArtProfileWildcards
 
 > Task :app:stripGithubReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libaria2c.so, libaria2c.zip.so, libbash.zip.so, libffmpeg.so, libffmpeg.zip.so, libffprobe.so, libpython.so, libpython.zip.so, libqjs.so, libtermux.so. Run with --info option to learn more.
 
-> Task :app:expandGithubReleaseL8ArtProfileWildcards
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:extractGithubReleaseNativeSymbolTables
 > Task :app:checkGithubReleaseDuplicateClasses
@@ -22,8 +22,8 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateGithubReleaseResValues
 > Task :app:extractGithubReleaseSupportedLocales
-> Task :app:generateGithubReleaseResources
 > Task :app:generateGithubReleaseLocaleConfig
+> Task :app:generateGithubReleaseResources
 > Task :app:generateGithubReleaseBuildConfig
 > Task :app:checkGithubReleaseAarMetadata
 > Task :app:processGithubReleaseNavigationResources
@@ -31,16 +31,15 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mapGithubReleaseSourceSetPaths
 > Task :app:createGithubReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksGithubRelease
-> Task :app:mergeGithubReleaseResources
 > Task :app:processGithubReleaseMainManifest
-> Task :app:dataBindingGenBaseClassesGithubRelease
 > Task :app:processGithubReleaseManifest
+> Task :app:mergeGithubReleaseResources
 > Task :app:javaPreCompileGithubRelease
+> Task :app:dataBindingGenBaseClassesGithubRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeGithubReleaseStartupProfile
 > Task :app:mergeGithubReleaseShaders
 > Task :app:compileGithubReleaseShaders NO-SOURCE
-> Task :app:processGithubReleaseManifestForPackage
 > Task :app:generateGithubReleaseAssets UP-TO-DATE
 > Task :app:mergeGithubReleaseAssets
 > Task :app:compressGithubReleaseAssets
@@ -48,6 +47,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:validateSigningGithubRelease
 > Task :app:writeGithubReleaseAppMetadata
 > Task :app:writeGithubReleaseSigningConfigVersions
+> Task :app:processGithubReleaseManifestForPackage
 > Task :app:processGithubReleaseResources
 
 > Task :app:kspGithubReleaseKotlin
@@ -58,10 +58,10 @@ w: [ksp] /home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/dat
 w: file:///home/runner/work/TAHVO/TAHVO/app/build/generated/ksp/githubRelease/kotlin/com/deniscerri/ytdl/database/dao/ResultDao_Impl.kt:67:13 Condition is always 'false'.
 w: file:///home/runner/work/TAHVO/TAHVO/app/build/generated/ksp/githubRelease/kotlin/com/deniscerri/ytdl/database/dao/ResultDao_Impl.kt:106:13 Condition is always 'false'.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:111:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:315:38 The corresponding parameter in the supertype 'ComponentActivity' is named 'outState'. This may cause problems when calling this function with named arguments.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:404:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:406:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:425:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:318:38 The corresponding parameter in the supertype 'ComponentActivity' is named 'outState'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:407:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:409:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/MainActivity.kt:428:28 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/core/ZipUtils.kt:54:96 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ZipArchiveEntry'.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/core/ZipUtils.kt:56:26 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ZipArchiveEntry'.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/core/ZipUtils.kt:59:21 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
@@ -171,8 +171,8 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/downloads/SavedDownloadsFragment.kt:170:17 Condition is always 'true'.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/downloads/SavedDownloadsFragment.kt:419:44 'constructor(p0: Context!, p1: Canvas!, p2: RecyclerView!, p3: RecyclerView.ViewHolder!, p4: Float, p5: Float, p6: Int, p7: Boolean): RecyclerViewSwipeDecorator.Builder' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/downloads/ScheduledDownloadsFragment.kt:410:44 'constructor(p0: Context!, p1: Canvas!, p2: RecyclerView!, p3: RecyclerView.ViewHolder!, p4: Float, p5: Float, p6: Int, p7: Boolean): RecyclerViewSwipeDecorator.Builder' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:441:37 There is more than one label with such a name in this scope.
-w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:986:48 The corresponding parameter in the supertype 'OnItemClickListener' is named 'isChecked'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:447:37 There is more than one label with such a name in this scope.
+w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/home/HomeFragment.kt:1066:48 The corresponding parameter in the supertype 'OnItemClickListener' is named 'isChecked'. This may cause problems when calling this function with named arguments.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:231:45 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:231:60 'fun getMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/ui/more/CommandTemplatesFragment.kt:362:58 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Boolean'.
@@ -296,5 +296,5 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/wo
 
 [Incubating] Problems report is available at: file:///home/runner/work/TAHVO/TAHVO/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 6m 37s
+BUILD SUCCESSFUL in 6m 27s
 57 actionable tasks: 57 executed
