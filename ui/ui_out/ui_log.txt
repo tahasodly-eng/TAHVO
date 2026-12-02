@@ -18,52 +18,90 @@ java.lang.IllegalArgumentException: Unknown package: com.android.launcher3
 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
 	at android.os.Binder.execTransactInternal(Binder.java:1344)
 	at android.os.Binder.execTransact(Binder.java:1275)
-21:06:11 system locale now: ar-EG
-Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 4330
-WaitTime: 4396
-Complete
-21:06:36 shot 01_home_ar
-21:06:36 activity config: 
-NOT FOUND: 'Allow'
-NOT FOUND: 'السماح'
-21:06:53 shot 02_home_ar_after_dialogs
-tap 'ألصق رابط الفيديو' at 540 608
-tap 'تحليل الرابط' at 540 932
-21:07:11 shot 03_invalid_link_ar
+19:47:33 system locale now: ar-EG
 8765
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
-LaunchState: COLD
+LaunchState: UNKNOWN (0)
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 2559
-WaitTime: 2587
+WaitTime: 1591
 Complete
-21:07:31 shot 20_home_browser_button_ar
-tap 'فتح الصفحة في متصفح TAHVO' at 540 1105
-21:07:42 shot 21_browser_start_ar
-21:07:57 shot 22_browser_page_ar
-tap 'الفيديوهات' at 246 2216
-21:08:09 shot 23_browser_sheet_ar
-tap 'تحديد الكل' at 168 1742
-21:08:19 shot 24_browser_selected_ar
-tap 'تنزيل المحدد' at 540 2224
-21:08:27 shot 25_browser_queued_ar
-tap 'الفيديوهات' at 246 2216
-tap 'تحليل هذه الصفحة' at 487 1477
-21:10:13 shot 26_analyze_page_ar
+19:47:58 shot 01_home_ar
+NOT FOUND: 'Allow'
+NOT FOUND: 'السماح'
+19:48:14 shot 02_home_ar
+19:48:16 NOT FOUND id: tahvo_url_input
+19:48:29 shot 03_typed_words_ar
+19:48:40 shot 04_words_search_ar
+19:49:01 NOT FOUND id: tahvo_url_input
+19:51:01 NOT FOUND id: tahvo_go_btn
+19:51:28 shot 05_analyze_link_ar
+Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
+WaitTime: 1223
+Complete
+NOT FOUND: 'المتصفح'
+19:51:58 shot 10_browser_start_ar
+19:52:23 shot 11_browser_page_ar
+NOT FOUND: 'الفيديوهات'
+NOT FOUND: 'تنزيل'
+19:52:39 shot 12_browser_sheet_ar
+NOT FOUND: 'تحديد الكل'
+NOT FOUND: 'تنزيل المحدد'
+19:52:51 shot 13_browser_queued_ar
+19:53:33 NOT FOUND id: browser_bookmark
+19:53:36 shot 14_bookmarked_ar
+19:53:39 NOT FOUND id: browser_address
+19:53:53 NOT FOUND id: browser_close
+19:53:59 shot 15_home_after_browser_ar
 NOT FOUND: 'التنزيلات'
-21:10:15 tap fallback 'التنزيلات' at 675 2232
-21:10:19 shot 06_downloads_ar
+19:54:12 shot 20_downloads_ar
 NOT FOUND: 'المكتبة'
-21:10:19 tap fallback 'المكتبة' at 405 2232
-21:10:23 shot 07_library_ar
-NOT FOUND: 'الأدوات'
-21:10:23 tap fallback 'الأدوات' at 135 2232
-21:10:27 shot 08_tools_ar
+19:54:22 shot 21_library_ar
 NOT FOUND: 'الرئيسية'
-21:10:27 tap fallback 'الرئيسية' at 945 2232
-21:10:31 shot 09_home_ar_again
+NOT FOUND: 'الأدوات والإعدادات'
+19:54:38 shot 22_tools_ar
+19:54:49 NOT FOUND id: tahvo_sites_edit
+19:54:53 shot 23_sites_edit_ar
+NOT FOUND: 'إضافة موقع'
+19:55:02 shot 24_add_site_ar
+NOT FOUND: 'إضافة'
+19:55:20 shot 25_site_added_ar
+19:55:22 NOT FOUND id: tahvo_sites_edit
+Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
+WaitTime: 1155
+Complete
+19:55:41 shot 30_home_ar_dark
+NOT FOUND: 'التنزيلات'
+19:55:51 shot 31_downloads_ar_dark
+NOT FOUND: 'المكتبة'
+19:56:02 shot 32_library_ar_dark
+NOT FOUND: 'المتصفح'
+19:56:34 shot 33_browser_ar_dark
+19:56:36 NOT FOUND id: browser_close
+19:57:11 system locale now: en-US
+Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
+WaitTime: 2015
+Complete
+19:57:30 shot 40_home_en_dark
+Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
+WaitTime: 1131
+Complete
+19:57:47 shot 41_home_en
+NOT FOUND: 'Downloads'
+19:57:57 shot 42_downloads_en
+NOT FOUND: 'Library'
+19:58:08 shot 43_library_en
+NOT FOUND: 'Browser'
+19:58:44 shot 44_browser_en
