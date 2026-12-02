@@ -171,7 +171,7 @@ adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 sleep 8
 
 # browser tab: page, ad blocker strip, videos sheet, download
-tap_text "المتصفح"
+tap_id tahvoBrowserItem
 shot 10_browser_start_ar 4
 adb shell input text "http://127.0.0.1:8765/index.html"
 adb shell input keyevent 66
@@ -191,14 +191,14 @@ tap_id browser_close
 shot 15_home_after_browser_ar 4
 dump_text 15_home_after_browser_ar
 
-tap_text "التنزيلات"; shot 20_downloads_ar 4
-tap_text "المكتبة"; shot 21_library_ar 4
-tap_text "الرئيسية"; sleep 2
+tap_id downloadQueueMainFragment; shot 20_downloads_ar 4
+tap_id historyFragment; shot 21_library_ar 4
+tap_id homeFragment; sleep 2
 tap_text "الأدوات والإعدادات"; shot 22_tools_ar 4
 adb shell input keyevent 4; sleep 2
 tap_id tahvo_sites_edit; shot 23_sites_edit_ar 2
 tap_text "إضافة موقع"; shot 24_add_site_ar 2
-adb shell input text "vimeo.com"; tap_text "إضافة"; shot 25_site_added_ar 2
+adb shell input text "vimeo.com"; adb shell input keyevent 111; sleep 1; tap_id button1; shot 25_site_added_ar 2
 tap_id tahvo_sites_edit; sleep 1
 
 # ---- Arabic, dark ----
@@ -207,9 +207,9 @@ sleep 4
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 shot 30_home_ar_dark 10
-tap_text "التنزيلات"; shot 31_downloads_ar_dark 4
-tap_text "المكتبة"; shot 32_library_ar_dark 4
-tap_text "المتصفح"; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+tap_id downloadQueueMainFragment; shot 31_downloads_ar_dark 4
+tap_id historyFragment; shot 32_library_ar_dark 4
+tap_id tahvoBrowserItem; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
 shot 33_browser_ar_dark 10
 tap_id browser_close; sleep 2
 
@@ -224,9 +224,9 @@ sleep 3
 adb shell am force-stop $PKG
 adb shell am start -W -n $PKG/$ACT >> "$LOG" 2>&1
 shot 41_home_en 10
-tap_text "Downloads"; shot 42_downloads_en 4
-tap_text "Library"; shot 43_library_en 4
-tap_text "Browser"; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
+tap_id downloadQueueMainFragment; shot 42_downloads_en 4
+tap_id historyFragment; shot 43_library_en 4
+tap_id tahvoBrowserItem; sleep 4; adb shell input text "http://127.0.0.1:8765/index.html"; adb shell input keyevent 66
 shot 44_browser_en 10
 kill $SERVER 2>/dev/null
 

@@ -827,6 +827,7 @@ class HomeFragment : Fragment(), HomeAdapter.OnItemClickListener, SearchSuggesti
         resultViewModel.cancelParsingQueries()
         lifecycleScope.launch(Dispatchers.IO) { resultViewModel.deleteAll() }
         searchBar?.setText("")
+        tahvoHero?.clearInput()
     }
 
     fun scrollToTop() {

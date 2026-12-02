@@ -115,6 +115,11 @@ class TahvoHomeHero(
         if (!editingSites) buildSites()
     }
 
+    fun clearInput() {
+        urlInput.setText("")
+        showError(null)
+    }
+
     fun setUpdateAvailable(available: Boolean) {
         updateStrip.isVisible = available
     }
