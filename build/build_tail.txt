@@ -10,38 +10,38 @@
 > Task :app:mergeGithubReleaseArtProfile
 > Task :app:buildKotlinToolingMetadata
 > Task :app:mergeGithubReleaseNativeLibs
-> Task :app:expandGithubReleaseL8ArtProfileWildcards
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:checkGithubReleaseDuplicateClasses
 
 > Task :app:stripGithubReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libaria2c.so, libaria2c.zip.so, libbash.zip.so, libffmpeg.so, libffmpeg.zip.so, libffprobe.so, libpython.so, libpython.zip.so, libqjs.so, libtermux.so. Run with --info option to learn more.
 
-> Task :app:dataBindingMergeDependencyArtifactsGithubRelease
-> Task :app:generateGithubReleaseResValues
+> Task :app:expandGithubReleaseL8ArtProfileWildcards
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:extractGithubReleaseNativeSymbolTables
-> Task :app:extractGithubReleaseSupportedLocales
+> Task :app:checkGithubReleaseDuplicateClasses
+> Task :app:dataBindingMergeDependencyArtifactsGithubRelease
 > Task :app:mergeGithubReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateGithubReleaseResValues
+> Task :app:extractGithubReleaseSupportedLocales
 > Task :app:generateGithubReleaseResources
 > Task :app:generateGithubReleaseLocaleConfig
 > Task :app:generateGithubReleaseBuildConfig
-> Task :app:mergeGithubReleaseResources
 > Task :app:checkGithubReleaseAarMetadata
-> Task :app:dataBindingGenBaseClassesGithubRelease
 > Task :app:processGithubReleaseNavigationResources
 > Task :app:compileGithubReleaseNavigationResources
 > Task :app:mapGithubReleaseSourceSetPaths
 > Task :app:createGithubReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksGithubRelease
+> Task :app:mergeGithubReleaseResources
 > Task :app:processGithubReleaseMainManifest
+> Task :app:dataBindingGenBaseClassesGithubRelease
 > Task :app:processGithubReleaseManifest
+> Task :app:processGithubReleaseManifestForPackage
 > Task :app:javaPreCompileGithubRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeGithubReleaseStartupProfile
 > Task :app:mergeGithubReleaseShaders
 > Task :app:compileGithubReleaseShaders NO-SOURCE
 > Task :app:generateGithubReleaseAssets UP-TO-DATE
-> Task :app:processGithubReleaseManifestForPackage
 > Task :app:mergeGithubReleaseAssets
 > Task :app:compressGithubReleaseAssets
 > Task :app:extractGithubReleaseVersionControlInfo
@@ -276,13 +276,13 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/wo
 > Task :app:compileGithubReleaseJavaWithJavac
 > Task :app:mergeGithubReleaseGeneratedProguardFiles
 > Task :app:processGithubReleaseJavaRes
+> Task :app:generateGithubReleaseLintVitalReportModel
 > Task :app:expandGithubReleaseArtProfileWildcards
 > Task :app:mergeGithubReleaseJavaResource
 > Task :app:produceGithubReleaseComposeMapping
-> Task :app:generateGithubReleaseLintVitalReportModel
 > Task :app:reportGithubReleaseComposeMappingErrors
-> Task :app:minifyGithubReleaseWithR8
 > Task :app:lintVitalAnalyzeGithubRelease
+> Task :app:minifyGithubReleaseWithR8
 > Task :app:lintVitalReportGithubRelease
 > Task :app:lintVitalGithubRelease
 > Task :app:mergeGithubReleaseComposeMapping
@@ -296,5 +296,5 @@ w: file:///home/runner/work/TAHVO/TAHVO/app/src/main/java/com/deniscerri/ytdl/wo
 
 [Incubating] Problems report is available at: file:///home/runner/work/TAHVO/TAHVO/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 7m 30s
+BUILD SUCCESSFUL in 6m 11s
 57 actionable tasks: 57 executed
