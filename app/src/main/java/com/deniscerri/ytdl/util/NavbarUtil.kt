@@ -18,6 +18,9 @@ object NavbarUtil {
 
     lateinit var settings : SharedPreferences
 
+    // new key for the TAHVO tab order, so an older saved order (different items) is not reused
+    private const val NAV_KEY = "tahvo_navigation_bar_v2"
+
     fun init(context: Context){
         settings = PreferenceManager.getDefaultSharedPreferences(context)
     }
@@ -50,7 +53,7 @@ object NavbarUtil {
             val index = defaultNavBarItems.indexOfFirst { newItem.itemId == it.itemId }
             prefString.add(if (newItem.isVisible) index.toString() else "-$index")
         }
-        settings.edit().putString("navigation_bar", prefString.joinToString(",")).apply()
+        settings.edit().putString(NAV_KEY, prefString.joinToString(",")).apply()
     }
 
     fun setStartFragment(itemId: Int) {
@@ -84,7 +87,7 @@ object NavbarUtil {
 
     private fun getNavBarPrefs(): List<String> {
         return settings
-            .getString("navigation_bar", "0,1,2,3,-4,-5")!!
+            .getString(NAV_KEY, "0,1,2,3,-4")!!
             .split(",")
     }
 

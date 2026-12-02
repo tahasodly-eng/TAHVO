@@ -23,8 +23,4 @@
         android:visible="false"
         android:id="@+id/moreFragment"/>
 
-    <item android:title="@string/terminal"
-        android:icon="@drawable/ic_terminal"
-        android:visible="false"
-        android:id="@+id/terminalActivity"/>
 </menu>

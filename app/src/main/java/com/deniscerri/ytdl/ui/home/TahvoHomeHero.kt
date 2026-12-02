@@ -257,7 +257,7 @@ class TahvoHomeHero(
             .setPositiveButton(R.string.tahvo_add, null)
             .create()
         dialog.setOnShowListener {
-            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
                 val url = normalize(urlField.text?.toString().orEmpty())
                 if (!isValidLink(url)) {
                     urlLayout.error = context.getString(R.string.tahvo_invalid_url)
