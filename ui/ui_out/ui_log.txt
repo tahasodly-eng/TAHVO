@@ -18,99 +18,98 @@ java.lang.IllegalArgumentException: Unknown package: com.android.launcher3
 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6334)
 	at android.os.Binder.execTransactInternal(Binder.java:1344)
 	at android.os.Binder.execTransact(Binder.java:1275)
-21:27:21 system locale now: ar-EG
+21:50:05 system locale now: ar-EG
 8765
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 5226
-WaitTime: 5361
+TotalTime: 4404
+WaitTime: 4409
 Complete
-21:27:51 shot 01_home_ar
+21:50:32 shot 01_home_ar
 NOT FOUND: 'Allow'
 NOT FOUND: 'السماح'
-21:28:07 shot 02_home_ar
-21:28:09 tap id tahvo_url_input at 609 588
-21:28:15 shot 03_typed_words_ar
-21:28:39 shot 04_words_search_ar
-21:28:44 tap id tahvo_url_input at 551 588
-21:28:50 tap id tahvo_go_btn at 132 588
-21:29:17 shot 05_quick_sheet_ar
+21:50:47 shot 02_home_ar
+21:50:50 tap id tahvo_url_input at 609 588
+21:50:55 shot 03_typed_words_ar
+21:51:18 shot 04_words_search_ar
+21:51:23 tap id tahvo_url_input at 609 588
+21:51:28 tap id tahvo_go_btn at 132 588
+21:51:55 shot 05_quick_sheet_ar
 tap 'صوت فقط' at 533 2041
-21:29:27 shot 06_audio_queued_ar
-21:30:01 shot 07_results_ar
-21:30:06 shot 08_back_home_ar
+21:52:06 shot 06_audio_queued_ar
+21:52:39 shot 07_results_ar
+21:52:44 shot 08_back_home_ar
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 2729
-WaitTime: 2880
+TotalTime: 2309
+WaitTime: 2320
 Complete
-tap 'المتصفح' at 596 717
-21:30:28 shot 10_browser_start_ar
-21:30:42 shot 11_browser_page_ar
-NOT FOUND: 'الفيديوهات'
-tap 'تنزيل' at 883 717
-21:30:58 shot 12_browser_sheet_ar
-NOT FOUND: 'تحديد الكل'
-NOT FOUND: 'تنزيل المحدد'
-21:31:11 shot 13_browser_queued_ar
-21:31:53 NOT FOUND id: browser_bookmark
-21:31:56 shot 14_bookmarked_ar
-21:31:58 NOT FOUND id: browser_address
-21:32:03 NOT FOUND id: browser_close
-21:32:09 shot 15_home_after_browser_ar
-tap 'التنزيلات' at 655 1299
-21:32:21 shot 20_downloads_ar
-tap 'المكتبة' at 135 2232
-21:32:32 shot 21_library_ar
-tap 'الرئيسية' at 945 2232
+21:52:57 tap id tahvoBrowserItem at 675 2232
+21:53:03 shot 10_browser_start_ar
+21:53:20 shot 11_browser_page_ar
+tap 'الفيديوهات' at 246 2048
+21:53:31 shot 12_browser_sheet_ar
+tap 'تحديد الكل' at 168 1742
+tap 'تنزيل المحدد' at 540 2224
+21:53:44 shot 13_browser_queued_ar
+21:54:27 tap id browser_bookmark at 135 2253
+21:54:30 shot 14_bookmarked_ar
+21:54:32 tap id browser_address at 658 207
+21:54:36 tap id browser_close at 405 2253
+21:54:43 shot 15_home_after_browser_ar
+21:54:47 tap id downloadQueueMainFragment at 405 2232
+21:54:53 shot 20_downloads_ar
+21:54:55 tap id historyFragment at 135 2232
+21:55:01 shot 21_library_ar
+21:55:03 tap id homeFragment at 945 2232
 tap 'الأدوات والإعدادات' at 63 211
-21:32:49 shot 22_tools_ar
-21:32:53 tap id tahvo_sites_edit at 168 863
-21:32:57 shot 23_sites_edit_ar
-tap 'إضافة موقع' at 627 1263
-21:33:06 shot 24_add_site_ar
-tap 'إضافة' at 792 561
-21:33:15 shot 25_site_added_ar
-21:33:18 NOT FOUND id: tahvo_sites_edit
+21:55:16 shot 22_tools_ar
+21:55:20 tap id tahvo_sites_edit at 168 863
+21:55:24 shot 23_sites_edit_ar
+tap 'إضافة موقع' at 240 1263
+21:55:33 shot 24_add_site_ar
+21:55:37 tap id button1 at 238 1483
+21:55:41 shot 25_site_added_ar
+21:55:43 tap id tahvo_sites_edit at 168 863
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 2574
-WaitTime: 2609
+TotalTime: 2940
+WaitTime: 2962
 Complete
-21:33:38 shot 30_home_ar_dark
-tap 'التنزيلات' at 655 1299
-21:33:48 shot 31_downloads_ar_dark
-tap 'المكتبة' at 135 2232
-21:33:59 shot 32_library_ar_dark
-tap 'المتصفح' at 675 2232
-21:34:22 shot 33_browser_ar_dark
-21:34:24 tap id browser_close at 405 2253
-21:34:59 system locale now: en-US
+21:56:04 shot 30_home_ar_dark
+21:56:06 tap id downloadQueueMainFragment at 405 2232
+21:56:12 shot 31_downloads_ar_dark
+21:56:14 tap id historyFragment at 135 2232
+21:56:21 shot 32_library_ar_dark
+21:56:23 tap id tahvoBrowserItem at 675 2232
+21:56:41 shot 33_browser_ar_dark
+21:56:43 tap id browser_close at 405 2253
+21:57:18 system locale now: en-US
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
 LaunchState: WARM
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 3016
-WaitTime: 3075
+TotalTime: 3256
+WaitTime: 3294
 Complete
-21:35:19 shot 40_home_en_dark
+21:57:39 shot 40_home_en_dark
 Starting: Intent { cmp=com.tahatube.app/com.deniscerri.ytdl.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.tahatube.app/com.deniscerri.ytdl.MainActivity
-TotalTime: 2628
-WaitTime: 2652
+TotalTime: 2582
+WaitTime: 2588
 Complete
-21:35:38 shot 41_home_en
-tap 'Downloads' at 675 2232
-21:35:48 shot 42_downloads_en
-tap 'Library' at 945 2232
-21:35:59 shot 43_library_en
-tap 'Browser' at 405 2232
-21:36:22 shot 44_browser_en
+21:57:57 shot 41_home_en
+21:57:59 tap id downloadQueueMainFragment at 675 2232
+21:58:06 shot 42_downloads_en
+21:58:08 tap id historyFragment at 945 2232
+21:58:14 shot 43_library_en
+21:58:16 tap id tahvoBrowserItem at 405 2232
+21:58:35 shot 44_browser_en
