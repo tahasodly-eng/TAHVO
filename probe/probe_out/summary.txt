@@ -1,0 +1,15 @@
+yt-dlp 2026.12.02.233149
+OK   YouTube: 8.0s, 11551 KB, up to 2160p — Rick Astley - Never Gonna Give You Up (Official Video) (4K R
+FAIL YouTube Shorts: ERROR: [youtube] tPEE9ZwTmy0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-; ERROR: [youtube] YE7VzlLtp-4: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-; ERROR: [youtube] YE7VzlLtp-4: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-
+OK   TikTok: 2.1s, 1980 KB, up to 1024p — Tag 1 Friend reverse this Video and look what happens 🤩😱 @sk
+OK   Facebook: 4.0s, 1783 KB, up to 1080p — Holocaust survivor becomes US citizen
+OK   Instagram: 1.8s, 993 KB, up to 640p — Video by naomipq
+OK   X (Twitter): 0.6s, 179 KB, up to 720p — Captain America - @King0fNerd Are you sure you made the righ
+OK   Vimeo: 1.6s, 12673 KB, up to 1080p — Key & Peele: Terrorist Interrogation
+OK   Dailymotion: 3.4s, 10637 KB, up to 288p — Office Christmas Party Review –  Jason Bateman, Olivia Munn,
+FAIL Reddit: ERROR: [Reddit] 6rrwyj: Account authentication is required. Use --cookies-from-browser or --cookies for the authenticati; ERROR: [Reddit] 90bu6w: Account authentication is required. Use --cookies-from-browser or --cookies for the authenticati; ERROR: [Reddit] nip71r: Account authentication is required. Use --cookies-from-browser or --cookies for the authenticati
+OK   SoundCloud: 1.7s, 1703 KB, up to Nonep — Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Bl
+OK   Twitch clips: 0.5s, 15917 KB, up to 1080p — EA Play 2016 Live from the Novo Theatre
+OK   Pinterest: 2.0s, 3160 KB, up to 1920p — Origami
+FAIL Snapchat Spotlight: ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA: Unable to extract next.js data; ; ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYcnVjYWdwcGV1AZEaIYn5AZEaIYnrAAAAAQ: Unable to download webpage: HTTP
+FAIL Threads: 

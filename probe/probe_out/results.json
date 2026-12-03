@@ -1,0 +1,363 @@
+[
+ {
+  "site": "YouTube",
+  "ok": true,
+  "detail": {
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "ok": true,
+   "sec": 8.0,
+   "size": 11829048,
+   "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K R",
+   "best_height": 2160
+  },
+  "attempts": [
+   {
+    "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+    "ok": false,
+    "sec": 1.0,
+    "error": "ERROR: [youtube] jNQXAC9IVRw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "ok": true,
+    "sec": 8.0,
+    "size": 11829048,
+    "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K R",
+    "best_height": 2160
+   }
+  ]
+ },
+ {
+  "site": "YouTube Shorts",
+  "ok": false,
+  "detail": null,
+  "attempts": [
+   {
+    "url": "https://www.youtube.com/shorts/tPEE9ZwTmy0",
+    "ok": false,
+    "sec": 1.1,
+    "error": "ERROR: [youtube] tPEE9ZwTmy0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YE7VzlLtp-4&t=1s&end=9",
+    "ok": false,
+    "sec": 1.0,
+    "error": "ERROR: [youtube] YE7VzlLtp-4: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YE7VzlLtp-4&v=BaW_jenozKc",
+    "ok": false,
+    "sec": 1.0,
+    "error": "ERROR: [youtube] YE7VzlLtp-4: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=IB3lcPjvWLA",
+    "ok": false,
+    "sec": 1.2,
+    "error": "ERROR: [youtube] IB3lcPjvWLA: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://youtube.com/watch?v=HsUATh_Nc2U",
+    "ok": false,
+    "sec": 0.9,
+    "error": "ERROR: [youtube] HsUATh_Nc2U: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   },
+   {
+    "url": "https://youtube.com/watch?v=MeJVWBSsPAY",
+    "ok": false,
+    "sec": 1.2,
+    "error": "ERROR: [youtube] MeJVWBSsPAY: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i"
+   }
+  ]
+ },
+ {
+  "site": "TikTok",
+  "ok": true,
+  "detail": {
+   "url": "https://www.tiktok.com/@patroxofficial/video/6742501081818877190?langCountry=en",
+   "ok": true,
+   "sec": 2.1,
+   "size": 2027898,
+   "title": "Tag 1 Friend reverse this Video and look what happens 🤩😱 @sk",
+   "best_height": 1024
+  },
+  "attempts": [
+   {
+    "url": "https://www.tiktok.com/@patroxofficial/video/6742501081818877190?langCountry=en",
+    "ok": true,
+    "sec": 2.1,
+    "size": 2027898,
+    "title": "Tag 1 Friend reverse this Video and look what happens 🤩😱 @sk",
+    "best_height": 1024
+   }
+  ]
+ },
+ {
+  "site": "Facebook",
+  "ok": true,
+  "detail": {
+   "url": "https://www.facebook.com/cnn/videos/10155529876156509/",
+   "ok": true,
+   "sec": 4.0,
+   "size": 1826654,
+   "title": "Holocaust survivor becomes US citizen",
+   "best_height": 1080
+  },
+  "attempts": [
+   {
+    "url": "https://www.facebook.com/video.php?v=274175099429670",
+    "ok": false,
+    "sec": 0.5,
+    "error": "ERROR: [facebook] 274175099429670: This video is only available for registered users. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-t"
+   },
+   {
+    "url": "https://www.facebook.com/cnn/videos/10155529876156509/",
+    "ok": true,
+    "sec": 4.0,
+    "size": 1826654,
+    "title": "Holocaust survivor becomes US citizen",
+    "best_height": 1080
+   }
+  ]
+ },
+ {
+  "site": "Instagram",
+  "ok": true,
+  "detail": {
+   "url": "https://instagram.com/p/aye83DjauH/?foo=bar#abc",
+   "ok": true,
+   "sec": 1.8,
+   "size": 1017460,
+   "title": "Video by naomipq",
+   "best_height": 640
+  },
+  "attempts": [
+   {
+    "url": "https://instagram.com/p/aye83DjauH/?foo=bar#abc",
+    "ok": true,
+    "sec": 1.8,
+    "size": 1017460,
+    "title": "Video by naomipq",
+    "best_height": 640
+   }
+  ]
+ },
+ {
+  "site": "X (Twitter)",
+  "ok": true,
+  "detail": {
+   "url": "https://twitter.com/captainamerica/status/719944021058060289",
+   "ok": true,
+   "sec": 0.6,
+   "size": 184236,
+   "title": "Captain America - @King0fNerd Are you sure you made the righ",
+   "best_height": 720
+  },
+  "attempts": [
+   {
+    "url": "https://twitter.com/starwars/status/665052190608723968",
+    "ok": false,
+    "sec": 0.6,
+    "error": "ERROR: [twitter:amplify] 93ad3568-03d2-47b9-a57b-624b88693acd: Unable to download webpage: HTTP Error 500: Domain Not Found (caused by <HTTPError 500: Domain Not Found>)"
+   },
+   {
+    "url": "https://twitter.com/captainamerica/status/719944021058060289",
+    "ok": true,
+    "sec": 0.6,
+    "size": 184236,
+    "title": "Captain America - @King0fNerd Are you sure you made the righ",
+    "best_height": 720
+   }
+  ]
+ },
+ {
+  "site": "Vimeo",
+  "ok": true,
+  "detail": {
+   "url": "http://vimeo.com/channels/keypeele/75629013",
+   "ok": true,
+   "sec": 1.6,
+   "size": 12977552,
+   "title": "Key & Peele: Terrorist Interrogation",
+   "best_height": 1080
+  },
+  "attempts": [
+   {
+    "url": "https://player.vimeo.com/video/54469442",
+    "ok": false,
+    "sec": 0.4,
+    "error": "ERROR: [vimeo] 54469442: This request has been blocked due to its TLS fingerprint. Install a required impersonation dependency if possible, or else if you are okay with compromising your security/cookies, try replacing \""
+   },
+   {
+    "url": "http://vimeo.com/68375962",
+    "ok": false,
+    "sec": 0.4,
+    "error": "ERROR: [vimeo] 68375962: The web client only works when logged-in. Use --cookies, --cookies-from-browser, --username and --password, --netrc-cmd, or --netrc (vimeo) to provide account credentials. See  https://github.com"
+   },
+   {
+    "url": "http://vimeo.com/channels/keypeele/75629013",
+    "ok": true,
+    "sec": 1.6,
+    "size": 12977552,
+    "title": "Key & Peele: Terrorist Interrogation",
+    "best_height": 1080
+   }
+  ]
+ },
+ {
+  "site": "Dailymotion",
+  "ok": true,
+  "detail": {
+   "url": "http://www.dailymotion.com/video/x5kesuj_office-christmas-party-review-jason-bateman-olivia-munn-t-j-miller_news",
+   "ok": true,
+   "sec": 3.4,
+   "size": 10892743,
+   "title": "Office Christmas Party Review –  Jason Bateman, Olivia Munn,",
+   "best_height": 288
+  },
+  "attempts": [
+   {
+    "url": "http://www.dailymotion.com/video/x5kesuj_office-christmas-party-review-jason-bateman-olivia-munn-t-j-miller_news",
+    "ok": true,
+    "sec": 3.4,
+    "size": 10892743,
+    "title": "Office Christmas Party Review –  Jason Bateman, Olivia Munn,",
+    "best_height": 288
+   }
+  ]
+ },
+ {
+  "site": "Reddit",
+  "ok": false,
+  "detail": null,
+  "attempts": [
+   {
+    "url": "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
+    "ok": false,
+    "sec": 0.4,
+    "error": "ERROR: [Reddit] 6rrwyj: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manua"
+   },
+   {
+    "url": "https://www.reddit.com/r/aww/comments/90bu6w/heat_index_was_110_degrees_so_we_offered_him_a/",
+    "ok": false,
+    "sec": 0.3,
+    "error": "ERROR: [Reddit] 90bu6w: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manua"
+   },
+   {
+    "url": "https://www.reddit.com/user/creepyt0es/comments/nip71r/i_plan_to_make_more_stickers_and_prints_check/",
+    "ok": false,
+    "sec": 0.2,
+    "error": "ERROR: [Reddit] nip71r: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manua"
+   },
+   {
+    "url": "https://www.reddit.com/r/KamenRider/comments/wzqkxp/finale_kamen_rider_revice_episode_50_family_to/",
+    "ok": false,
+    "sec": 0.2,
+    "error": "ERROR: [Reddit] wzqkxp: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manua"
+   },
+   {
+    "url": "https://www.reddit.com/r/dumbfuckers_club/comments/zjjw82/cringe/",
+    "ok": false,
+    "sec": 0.3,
+    "error": "ERROR: [Reddit] zjjw82: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manua"
+   },
+   {
+    "url": "https://www.reddit.com/comments/124pp33",
+    "ok": false,
+    "sec": 0.3,
+    "error": "ERROR: [Reddit] 124pp33: Account authentication is required. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manu"
+   }
+  ]
+ },
+ {
+  "site": "SoundCloud",
+  "ok": true,
+  "detail": {
+   "url": "http://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+   "ok": true,
+   "sec": 1.7,
+   "size": 1744160,
+   "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Bl",
+   "best_height": null
+  },
+  "attempts": [
+   {
+    "url": "http://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
+    "ok": true,
+    "sec": 1.7,
+    "size": 1744160,
+    "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Bl",
+    "best_height": null
+   }
+  ]
+ },
+ {
+  "site": "Twitch clips",
+  "ok": true,
+  "detail": {
+   "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
+   "ok": true,
+   "sec": 0.5,
+   "size": 16299328,
+   "title": "EA Play 2016 Live from the Novo Theatre",
+   "best_height": 1080
+  },
+  "attempts": [
+   {
+    "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
+    "ok": true,
+    "sec": 0.5,
+    "size": 16299328,
+    "title": "EA Play 2016 Live from the Novo Theatre",
+    "best_height": 1080
+   }
+  ]
+ },
+ {
+  "site": "Pinterest",
+  "ok": true,
+  "detail": {
+   "url": "https://www.pinterest.com/pin/664281013778109217/",
+   "ok": true,
+   "sec": 2.0,
+   "size": 3236861,
+   "title": "Origami",
+   "best_height": 1920
+  },
+  "attempts": [
+   {
+    "url": "https://www.pinterest.com/pin/664281013778109217/",
+    "ok": true,
+    "sec": 2.0,
+    "size": 3236861,
+    "title": "Origami",
+    "best_height": 1920
+   }
+  ]
+ },
+ {
+  "site": "Snapchat Spotlight",
+  "ok": false,
+  "detail": null,
+  "attempts": [
+   {
+    "url": "https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA",
+    "ok": false,
+    "sec": 0.6,
+    "error": "ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYYWtidGhudGZpAX1TKn0JAX1TKnXJAAAAAA: Unable to extract next.js data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriat"
+   },
+   {
+    "url": "https://www.snapchat.com/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYcnVjYWdwcGV1AZEaIYn5AZEaIYnrAAAAAQ",
+    "ok": false,
+    "sec": 0.5,
+    "error": "ERROR: [SnapchatSpotlight] W7_EDlXWTBiXAEEniNoMPwAAYcnVjYWdwcGV1AZEaIYn5AZEaIYnrAAAAAQ: Unable to download webpage: HTTP Error 404: Not Found (caused by <HTTPError 404: Not Found>)"
+   }
+  ]
+ },
+ {
+  "site": "Threads",
+  "ok": false,
+  "detail": null,
+  "attempts": []
+ }
+]
