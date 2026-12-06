@@ -203,5 +203,24 @@
     <span>مبني على مشروعي <a href="https://github.com/deniscerri/ytdlnis">YTDLnis</a> و <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> مفتوحي المصدر · <a href="https://github.com/tahasodly-eng/TAHVO">الكود</a></span>
   </footer>
 </div>
+<script>
+/* عدّاد التنزيلات والزيارات (abacus.jasoncameron.dev) — لا يجمع أي بيانات شخصية، ولا يؤخر التنزيل */
+(function () {
+  var APP = 'tahvo', NS = 'tahasodly-eng', API = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
+  function hit(key) {
+    try { fetch(API + APP + '-' + key, { mode: 'cors', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  try {
+    if (!sessionStorage.getItem(APP + '-visit')) { sessionStorage.setItem(APP + '-visit', '1'); hit('visits'); }
+  } catch (e) { hit('visits'); }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href').toLowerCase();
+    if (/\.apk(\?|$)/.test(h)) hit('android');
+    else if (/\.exe(\?|$)/.test(h)) hit('windows');
+  }, true);
+})();
+</script>
 </body>
 </html>

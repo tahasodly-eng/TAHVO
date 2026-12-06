@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إحصائيات التنزيل — سحب و TAHVO</title>
+<style>
+  :root{--bg:#0B1220;--card:#17263C;--line:#344963;--text:#F1F5F9;--text2:#B8C7DA;--sahb:#2DD4BF;--tahvo:#FF6B00}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7;padding:24px 16px}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:24px;margin-bottom:4px}
+  .sub{color:var(--text2);font-size:14px;margin-bottom:20px}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .app h2{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .tile{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;text-align:center}
+  .tile .n{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+  .tile .l{font-size:13px;color:var(--text2)}
+  .tile.total .n{color:var(--c)}
+  .sk{display:inline-block;width:48px;height:28px;border-radius:6px;background:linear-gradient(90deg,#24374f,#2e4562,#24374f);background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  button{background:var(--sahb);color:#082F35;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .note{color:var(--text2);font-size:13px;margin-top:18px}
+  .err{color:#FCA5A5}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إحصائيات التنزيل</h1>
+  <p class="sub">عدد من ضغط زر التنزيل في صفحتي «سحب» و«TAHVO».</p>
+
+  <div id="apps"></div>
+
+  <div class="bar">
+    <span id="time" class="sub" style="margin:0"></span>
+    <button id="refresh" type="button">تحديث</button>
+  </div>
+
+  <p class="note">
+    يبدأ العدّ من يوم إضافة العدّاد (6 ديسمبر 2026)، ولا يشمل التنزيلات التي قبله.
+    «الزيارات» تُحسب مرة واحدة لكل زائر في كل جلسة تصفح.
+    الأرقام تقريبية: إن ضغط شخص الزر مرتين تُحسب مرتين.
+  </p>
+</div>
+
+<script>
+(function () {
+  var NS = 'tahasodly-eng', API = 'https://abacus.jasoncameron.dev/get/' + NS + '/';
+  var APPS = [
+    { id: 'sahb',  name: 'سحب',   color: 'var(--sahb)',  page: 'https://tahasodly-eng.github.io/Sahb/' },
+    { id: 'tahvo', name: 'TAHVO', color: 'var(--tahvo)', page: 'https://tahasodly-eng.github.io/TAHVO/' }
+  ];
+  var KEYS = [ ['android', 'أندرويد'], ['windows', 'ويندوز'], ['visits', 'زيارات الصفحة'] ];
+  var root = document.getElementById('apps');
+  var fmt = new Intl.NumberFormat('ar-LY');
+
+  function render(data) {
+    root.innerHTML = APPS.map(function (app) {
+      var d = data && data[app.id];
+      var cell = function (v) { return d ? (v === null ? '<span class="err">؟</span>' : fmt.format(v)) : '<span class="sk"></span>'; };
+      var total = d && d.android !== null && d.windows !== null ? d.android + d.windows : null;
+      return '<div class="app" style="--c:' + app.color + '">' +
+        '<h2><span class="dot" style="background:' + app.color + '"></span><a href="' + app.page + '" style="color:inherit">' + app.name + '</a></h2>' +
+        '<div class="grid">' +
+          '<div class="tile total"><div class="n">' + cell(total) + '</div><div class="l">مجموع التنزيلات</div></div>' +
+          KEYS.map(function (k) { return '<div class="tile"><div class="n">' + cell(d ? d[k[0]] : 0) + '</div><div class="l">' + k[1] + '</div></div>'; }).join('') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function get(key) {
+    return fetch(API + key, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) return 0;           // لم يُسجَّل أي تنزيل بعد
+      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (j) { return j.value || 0; });
+    }).catch(function () { return null; });
+  }
+
+  function load() {
+    render(null);
+    var jobs = [];
+    APPS.forEach(function (app) { KEYS.forEach(function (k) { jobs.push(get(app.id + '-' + k[0])); }); });
+    Promise.all(jobs).then(function (vals) {
+      var data = {}, i = 0, failed = false;
+      APPS.forEach(function (app) {
+        data[app.id] = {};
+        KEYS.forEach(function (k) { var v = vals[i++]; if (v === null) failed = true; data[app.id][k[0]] = v; });
+      });
+      render(data);
+      document.getElementById('time').textContent = failed
+        ? 'تعذّر جلب بعض الأرقام، حاول التحديث بعد قليل.'
+        : 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-LY', { hour: '2-digit', minute: '2-digit' });
+    });
+  }
+
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>
